@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { isIP } from 'node:net'
 import { networkInterfaces } from 'node:os'
-import { extname } from 'node:path'
+import { extname, resolve, sep } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { accountName, isAccountEnabled, verifyAccount } from './accounts.mjs'
 
 try {
@@ -15,12 +16,13 @@ try {
 const playtestHost = process.env.GAME_PLAYTEST_HOST || 'playtest.localhost'
 const publicHost = process.env.GAME_PUBLIC_HOST?.trim() || ''
 const port = Number(process.env.PORT || 5173)
+const bindHost = process.env.GAME_BIND_HOST || '0.0.0.0'
 const localHosts = Object.values(networkInterfaces()).flat()
   .filter(({ family, address }) => family === 'IPv4' && isPrivate(address))
-  .map(({ address }) => `${address}:${port}`)
-localHosts.push(`localhost:${port}`, `${playtestHost}:${port}`)
+  .map(({ address }) => address)
+localHosts.push('localhost', playtestHost)
 
-const dist = new URL('../dist/', import.meta.url)
+const dist = process.env.GAME_DIST_DIR ? pathToFileURL(resolve(process.env.GAME_DIST_DIR) + sep) : new URL('../dist/', import.meta.url)
 const [gamePage, loginPage] = await Promise.all([
   readFile(new URL('index.html', dist), 'utf8'),
   readFile(new URL('login.html', import.meta.url), 'utf8'),
@@ -56,7 +58,8 @@ function connection(request) {
     const forwarded = request.headers['x-forwarded-for']?.trim() ?? ''
     if (isIP(forwarded) === 4 && isPrivate(forwarded)) return { origin: `http://${host}`, ip: forwarded }
   }
-  if (localHosts.includes(host) && isPrivate(peer)) return { origin: `http://${host}`, ip: peer }
+  const directHost = localHosts.some((name) => host === `${name}:${request.socket.localPort}`)
+  if (directHost && isPrivate(peer)) return { origin: `http://${host}`, ip: peer }
   return null
 }
 
@@ -169,10 +172,11 @@ async function handleRequest(request, response) {
   send(response, 404, 'text/plain', 'Not found.')
 }
 
-createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, (request, response) => {
+const server = createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, (request, response) => {
   handleRequest(request, response).catch((error) => {
     console.error('Request failed:', error.code ?? error.name)
     if (!response.headersSent) send(response, 500, 'text/plain', 'The server could not complete the request.')
     else response.destroy()
   })
-}).listen(port, '0.0.0.0', () => console.log(`Game portal listening on port ${port}.`))
+})
+server.listen(port, bindHost, () => console.log(`Game portal listening on port ${server.address().port}.`))

@@ -1,6 +1,6 @@
 export const PLAYER_START_DECK_SIZE = 5
-const NEIGHBOR_SWING_COUNT = 4
-export const ENEMY_DECK_SIZE = NEIGHBOR_SWING_COUNT + 1
+const PANHANDLER_SWING_COUNT = 4
+export const ENEMY_DECK_SIZE = PANHANDLER_SWING_COUNT + 1
 export const PLAYER_HAND_SIZE = 3
 const ENEMY_HAND_SIZE = 5
 const WIND_UP_ROUND = 3
@@ -26,9 +26,9 @@ const playerDeck: Card[] = Array.from({ length: PLAYER_START_DECK_SIZE }, (_, in
   id: index + 1,
   kind: 'strike',
 }))
-const neighborDeck: Card[] = Array.from({ length: ENEMY_DECK_SIZE }, (_, index) => ({
+const panhandlerDeck: Card[] = Array.from({ length: ENEMY_DECK_SIZE }, (_, index) => ({
   id: index + 1,
-  kind: index < NEIGHBOR_SWING_COUNT ? 'swing' : 'windUp',
+  kind: index < PANHANDLER_SWING_COUNT ? 'swing' : 'windUp',
 }))
 const lid: Card = { id: PLAYER_START_DECK_SIZE + 1, kind: 'lid' }
 
@@ -78,7 +78,7 @@ function beginRound(round: number, player: RoundFighter, enemy: RoundFighter, me
 
 export function startCombat(): Battle {
   return beginRound(1, { hp: PLAYER_MAX_HP, block: 0, deck: playerDeck },
-    { hp: ENEMY_MAX_HP, block: 0, deck: neighborDeck }, 'Drag a card into the arena or select it to play.')
+    { hp: ENEMY_MAX_HP, block: 0, deck: panhandlerDeck }, 'Drag a card into the arena or select it to play.')
 }
 
 export function canDiscoverLid(battle: Battle): boolean {

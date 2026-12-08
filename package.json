@@ -6,6 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test test/combat.test.mjs test/progress.test.mjs",
+    "test:portal": "node --test test/portal.test.mjs",
+    "check": "tsc --noEmit && vite build --outDir .qa/dist && npm test && npm run test:portal",
+    "release:stage": "npm run check && node scripts/stage-release.mjs",
     "start": "node server/start.mjs",
     "account:add": "node server/add-account.mjs",
     "preview": "vite preview"

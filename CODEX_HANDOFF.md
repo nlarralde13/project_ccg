@@ -10,7 +10,7 @@ Act as a careful senior game developer. Extend the **existing working prototype*
 ## Non-negotiable design constraints
 - Card-driven arcade-brawler feel; short, legible combat feedback.
 - First demo covers only stages **1-1 to 1-5** in Stagnant Island.
-- Stage 1-1 is a scripted **single-neighbor** tutorial encounter. Neighbor attacks first; aim for ~6 player turns of useful learning without artificial invulnerability.
+- Stage 1-1 is a scripted **single-panhandler** tutorial encounter. The cable-theft exchange leads into the existing combat turn order. Aim for ~6 player turns of useful learning without artificial invulnerability.
 - Winning 1-1 grants **one Hit & Run card** as a guaranteed first-clear reward.
 - Stage 1-5 boss is the manager of **Balls Deep Sports**. Victory plays a short storyboard scene and unlocks HQ.
 - Overworld uses predefined connected paths with animated token movement, **not free movement**.
@@ -48,7 +48,7 @@ Act as a careful senior game developer. Extend the **existing working prototype*
 
 ## Milestone B — Tutorial and card reward
 - Replace opening generic Strike presentation with Bat Swing where appropriate, **after confirming initial deck composition**.
-- Script neighbor opening attack and clear tutorial messages.
+- Refine the panhandler encounter's tutorial messages.
 - Tune fight toward approximately six player turns; avoid forced immunity. Report observed turn counts in tests/manual runs.
 - Grant Hit & Run exactly once on first clear; show reward reveal and collection update.
 - Implement Hit & Run with configurable proposed 2 damage and a dodge buff covering next three incoming attacks **after confirming dodge percentage and stamina cost**.
@@ -73,7 +73,7 @@ Act as a careful senior game developer. Extend the **existing working prototype*
 **Acceptance:** Boss victory triggers the HQ unlock once, persists across reload, and does not erase completed stages.
 
 ## Quality bar and tests
-- Keep deterministic combat calculations testable; test hit/miss/dodge once introduced, damage applied once, block consumption, restart during animation, and enemy first strike.
+- Keep deterministic combat calculations testable. Test hit/miss/dodge once introduced, damage applied once, block consumption, restart during animation, and the enemy's scripted attacks.
 - Test stage visibility, edge traversal, saved progress, first-clear rewards, repeat runs, boss/HQ unlock, and New Game reset.
 - Check mouse and touch interaction for cards and map nodes; keyboard alternatives for key flows.
 - Avoid stale animation callbacks after route changes/restart.

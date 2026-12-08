@@ -41,33 +41,44 @@ Top-down, 16-bit-inspired pixel map with **predefined connected paths**, not fre
 After victory, return to the borough/neighborhood map, showing a clear **Continue** option. Stage 1-1 begins directly after the opening story; subsequent stage entry happens from the map.
 
 ## 5. Opening narrative — storyboard format
-Short, skippable, text-on-screen story panels over **static pixel-art backgrounds**. Exact dialogue is placeholder; a writer collaborator may revise it later.
+The opening uses four skippable, static pixel-art panels with narration boxes, speech bubbles, and comic sound effects. The nameless protagonist thinks someone is stealing his cable. The player sees what's really happening when the skyline comes into view in the fourth panel.
 
-1. **The glory days:** A middle-aged burnout lounges on his couch, drinks beer, watches old Yankees games, and reveres his high-school trophies to a comically excessive degree.
-2. **The crash:** A loud noise outside interrupts him. He sees a figure disappear into an alley.
-3. **The pursuit:** He grabs his old Louisville Slugger and follows.
-4. **The reveal:** The figure is his neighbor, acting strangely and aggressively. The neighbor attacks first.
-5. **Combat begins:** Transition to the first playable fight. Do not explain the underlying cause of the neighbor's behavior yet.
+1. **The Glory Days.** A washed-up former athlete drinks beer and watches old baseball beneath his high-school trophies.
+2. **The Important Things.** He goes to the refrigerator for another beer and finds only two left.
+3. **Technical Difficulties.** The CRT switches to static. He blames someone in the alley for cutting his cable. The open curtains show a faint flash on the horizon.
+4. **A Minor Inconvenience.** Use the same living-room camera and scale as panel one. He grabs his old bat and heads for the door, oblivious to the mushroom cloud, helicopters, and fires visible through the window. The explosion stays unexplained.
+
+In the alley, he accuses a panhandler of stealing his cable. The panhandler asks for twenty bucks, which the protagonist takes as confirmation. Their exchange leads into the existing Stage 1-1 fight. The exact dialogue lives in `src/openingStory.ts`.
 
 Use placeholder artwork and original prose; avoid dependence on licensed imagery or broadcast footage.
 
 ## 6. Stage plan — first neighborhood
 | Stage | Experience | Encounter pattern | Required milestone |
 |---|---|---|---|
-| **1-1 — The Neighbor** | Home-to-alley opening | Scripted single enemy; enemy initiates | Learn basic combat; guaranteed first-clear **Hit & Run** card |
-| **1-2 — The Alley** | Familiar streets becoming more threatening | Simple authored encounter; waves optional | Introduce stage navigation and a second encounter pattern |
+| **1-1 — The Panhandler** | Home-to-alley opening | Scripted single enemy after a cable-theft accusation | Learn basic combat; guaranteed first-clear **Hit & Run** card |
+| **1-2 — The Alley** | Familiar streets becoming more threatening | The Landlord is the stage boss | Introduce stage navigation and a second encounter pattern |
 | **1-3 — TBD** | Neighborhood escalation | Stage-specific fixed or variable waves | Provide distinct combat pacing |
 | **1-4 — TBD** | Approach to sporting goods store | Stage-specific fixed or variable waves | Build toward boss |
 | **1-5 — Balls Deep Sports** | Sporting goods store interior | Authored boss: store manager | Boss victory → story scene → claim store → HQ map unlock |
 
-**Open creative details:** names, enemy personalities, wave counts, boss attacks and loot for stages 1-2 through 1-5. Do not invent a large roster as a prerequisite for implementation; use clearly labeled temporary content.
+Wave counts, boss attacks, loot, and the remaining names and enemy personalities are open for stages 1-2 through 1-5. Use clearly labeled temporary content where needed.
 
 ### Stage 1-1 tutorial pacing
-- One neighbor, no additional waves.
+- One panhandler, no additional waves.
 - Target **at least approximately six player turns** on first playthrough, so basic mechanics have room to land.
 - Avoid arbitrary invulnerability or forced waiting. Balance HP, available actions and a lightweight first-time tutorial sequence; allow faster resolution on replay.
-- Neighbor attacks first as a scripted opening beat, with understandable feedback.
+- The cable-theft exchange leads into the existing combat turn order.
 - Defeat leads to a victory summary and **guaranteed first-clear Hit & Run**, then the overworld map with 1-1 marked complete and 1-2 revealed.
+
+### Stage 1-2 boss — The Landlord
+
+The Landlord is a greasy, self-important Stagnant Island slumlord with a receding hairline, shaved sides, a permanent scowl, and a wardrobe that suggests he still thinks he’s the coolest guy at a 1993 nightclub. The visual direction is a gritty, exaggerated 16-bit arcade villain with underground comic-book influences.
+
+He’s equal parts used-car salesman, neighborhood bully, and deeply suspicious internet degenerate. He owns several deteriorating apartment buildings throughout Stagnant Island and treats his tenants like walking ATMs. He’s constantly threatening evictions, inventing fees, and referring to himself as a successful businessman.
+
+Behind closed doors, he maintains an extremely questionable online presence. Nobody knows exactly what he’s doing, but the neighbors agree that whatever it is, they’d rather not find out.
+
+He’s petty, creepy, and arrogant, turns cowardly when challenged, and gets explosively angry when things don’t go his way. His dialogue mixes aggressive threats with corporate jargon, unsolicited personal information, and wildly inappropriate remarks. He should come across as a sleazy, morally bankrupt neighborhood villain who is simultaneously disgusting, ridiculous, and strangely entertaining.
 
 ## 7. Combat: current baseline versus demo evolution
 ### Verified working prototype baseline (preserve unless deliberately revised)

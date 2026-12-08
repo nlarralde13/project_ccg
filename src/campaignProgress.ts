@@ -1,5 +1,5 @@
 export const STAGES = [
-  { id: '1-1', name: 'The Neighbor', arenaScene: 'alley', x: 15, y: 72 },
+  { id: '1-1', name: 'The Panhandler', opponent: 'Panhandler', arenaScene: 'alley', x: 15, y: 72 },
   { id: '1-2', name: 'The Alley', x: 38, y: 48 },
   { id: '1-3', x: 55, y: 67 },
   { id: '1-4', x: 73, y: 40 },

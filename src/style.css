@@ -101,18 +101,19 @@ h1, h2, p { margin: 0; }
   pointer-events: none;
 }
 
-.arena-enemy {
+.arena-character {
+  --character-inset: clamp(6px, 3vw, 42px);
   position: absolute;
   z-index: -1;
-  inset-inline-end: clamp(6px, 3vw, 42px);
   bottom: 12px;
   height: 82%;
   max-width: 30%;
   object-fit: contain;
-  object-position: bottom right;
   pointer-events: none;
   filter: drop-shadow(3px 6px 4px #120f13b0);
 }
+.arena-hero { inset-inline-start: var(--character-inset); object-position: bottom left; }
+.arena-enemy { inset-inline-end: var(--character-inset); object-position: bottom right; }
 .arena-enemy--defeated { opacity: 0.4; }
 
 .arena-content { display: grid; justify-items: center; gap: 8px; text-align: center; }
@@ -368,7 +369,7 @@ h1, h2, p { margin: 0; }
 
 @media (max-width: 440px) {
   .game-shell { width: calc(100% - 20px); }
-  .arena-enemy { inset-inline-end: 6px; bottom: 7px; height: 60%; }
+  .arena-character { --character-inset: 6px; bottom: 7px; height: 60%; }
   .turn-controls p { font-size: 0.75rem; }
   .action--secondary { padding-inline: 10px; gap: 5px; }
 }

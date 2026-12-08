@@ -66,14 +66,16 @@ function CardFace({ kind }: { kind: CardKind }) {
   )
 }
 
-export function CombatArena({ stage, enemyArt, onVictory, onContinue, onMenu }: {
-  stage: { id: string; name: string; arenaScene: string }
+export function CombatArena({ stage, heroArt, enemyArt, startImmediately, onVictory, onContinue, onMenu }: {
+  stage: { id: string; name: string; opponent: string; arenaScene: string }
+  heroArt?: string
   enemyArt?: string
+  startImmediately: boolean
   onVictory: () => void
   onContinue: () => void
   onMenu: () => void
 }) {
-  const { battle, feedback, resolving, discoveringLid, resetCombat, playCard, endPlayerTurn, takeLid } = useCombatSequence(onVictory)
+  const { battle, feedback, resolving, discoveringLid, resetCombat, playCard, endPlayerTurn, takeLid } = useCombatSequence(onVictory, startImmediately)
   const { arena, drag, onPointerDown, onPointerMove, finishPointer, onClick } = useCardDrag(playCard)
   const active = battle?.outcome === 'active'
   const hand = battle?.player.hand ?? []
@@ -99,13 +101,14 @@ export function CombatArena({ stage, enemyArt, onVictory, onContinue, onMenu }: 
             <FighterStatus name="Player" hp={battle?.player.hp ?? PLAYER_MAX_HP} maxHp={PLAYER_MAX_HP}
               deckSize={battle?.player.deck.length ?? PLAYER_START_DECK_SIZE} block={battle?.player.block ?? 0} side="player" />
             <span className="versus" aria-hidden="true">VS</span>
-            <FighterStatus name="Neighbor" hp={battle?.enemy.hp ?? ENEMY_MAX_HP} maxHp={ENEMY_MAX_HP}
+            <FighterStatus name={stage.opponent} hp={battle?.enemy.hp ?? ENEMY_MAX_HP} maxHp={ENEMY_MAX_HP}
               deckSize={battle?.enemy.deck.length ?? ENEMY_DECK_SIZE} block={battle?.enemy.block ?? 0} side="enemy" />
           </div>
 
           <div ref={arena} className={`arena${drag?.overArena ? ' arena--drop-target' : ''}`}>
+            {heroArt && <img className="arena-character arena-hero" src={heroArt} alt="" draggable={false} />}
             {enemyArt && (
-              <img className={`arena-enemy${battle?.outcome === 'victory' && !resolving ? ' arena-enemy--defeated' : ''}`}
+              <img className={`arena-character arena-enemy${battle?.outcome === 'victory' && !resolving ? ' arena-enemy--defeated' : ''}`}
                 src={enemyArt} alt="" draggable={false} />
             )}
             <div className={`arena-content${resolving ? ' arena-content--resolving' : ''}`}>
@@ -134,7 +137,7 @@ export function CombatArena({ stage, enemyArt, onVictory, onContinue, onMenu }: 
                 <div>
                   <p className="arena-label">New card found</p>
                   <h2 id="lid-discovery-title">{CARDS.lid.name}</h2>
-                  <p>The Neighbor stumbles into a trash can. Its dented lid rolls to your feet, handle up.</p>
+                  <p>The {stage.opponent.toLowerCase()} stumbles into a trash can. Its dented lid rolls to your feet, handle up.</p>
                   <p className="card-discovery-effect">{CARDS.lid.cost} stamina · {CARDS.lid.description}</p>
                   <button className="action action--primary" onClick={takeLid} autoFocus>Take Lid</button>
                 </div>

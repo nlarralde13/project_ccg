@@ -22,8 +22,8 @@ export const COMBAT_TIMING = {
 
 type Feedback = { kind: 'enemy-turn'; duration: number } | { kind: CardKind; side: Side; amount: number; duration: number }
 
-export function useCombatSequence(onVictory: () => void) {
-  const [battle, setBattle] = useState<Battle | null>(null)
+export function useCombatSequence(onVictory: () => void, startImmediately: boolean) {
+  const [battle, setBattle] = useState<Battle | null>(() => startImmediately ? startCombat() : null)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [resolving, setResolving] = useState(false)
   const [discoveringLid, setDiscoveringLid] = useState(false)

@@ -1,45 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CombatArena } from './CombatArena'
+import { ComicDialogue } from './ComicDialogue'
 import { STAGES, loadProgress, newProgress, saveProgress, signedInAccount, type Progress, type StageId } from './campaignProgress'
 import { NeighborhoodMap } from './NeighborhoodMap'
-import neighborArt from './art/neighbor.png'
+import heroArt from './art/hero.png'
+import panhandlerArt from './art/panhandler.png'
+import { ALLEY_DIALOGUE, OPENING_STORY } from './openingStory'
 import './campaign.css'
 
-const INTRO = [
-  { scene: 'living-room', title: 'The glory days', text: 'He spent another evening on the couch watching old baseball and polishing a trophy from a season nobody else remembered.' },
-  { scene: 'alley', title: 'The crash', text: 'Something crashed out back. By the time he reached the window, a figure was ducking into the alley.' },
-  { scene: 'alley', title: 'The pursuit', text: 'He took his old bat off the wall. It was the first time he’d used it outside the house in years.' },
-  { scene: 'alley', title: 'The neighbor', text: 'It was the guy from next door. Before he could ask what happened, his neighbor lunged.' },
-]
-
-type Screen = 'menu' | 'intro' | 'combat' | 'map'
-
-function Intro({ onFinish }: { onFinish: () => void }) {
-  const [index, setIndex] = useState(0)
-  const panel = INTRO[index]
-  const last = index === INTRO.length - 1
-
-  return (
-    <main className="campaign-shell">
-      <header className="campaign-header">
-        <h1 data-screen-title tabIndex={-1}>Opening Story</h1>
-        <button className="action action--secondary" onClick={onFinish}>Skip Intro</button>
-      </header>
-      <section className={`storyboard scene--${panel.scene}`} aria-label="Intro storyboard">
-        <div className="story-caption" aria-live="polite" aria-atomic="true">
-          <h2>{panel.title}</h2>
-          <p>{panel.text}</p>
-        </div>
-      </section>
-      <div className="story-controls">
-        <p>Panel {index + 1} of {INTRO.length}</p>
-        <button className="action action--primary" onClick={last ? onFinish : () => setIndex(index + 1)}>
-          {last ? 'Enter Stage 1-1' : 'Next Panel'} <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </main>
-  )
-}
+type Screen = 'menu' | 'intro' | 'alley' | 'opening-combat' | 'combat' | 'map'
 
 export function CampaignFlow() {
   const [screen, setScreen] = useState<Screen>('menu')
@@ -72,10 +41,10 @@ export function CampaignFlow() {
     else setScreen(progress.introSeen ? 'combat' : 'intro')
   }
 
-  function finishIntro() {
+  function startOpeningFight() {
     if (!progress) return
     recordProgress({ ...progress, introSeen: true })
-    setScreen('combat')
+    setScreen('opening-combat')
   }
 
   function clearOpeningStage() {
@@ -86,6 +55,7 @@ export function CampaignFlow() {
   }
 
   const openMenu = () => setScreen('menu')
+  const openAlley = () => setScreen('alley')
 
   return (
     <div ref={content}>
@@ -104,8 +74,18 @@ export function CampaignFlow() {
           </section>
         </main>
       )}
-      {screen === 'intro' && <Intro onFinish={finishIntro} />}
-      {screen === 'combat' && <CombatArena stage={STAGES[0]} enemyArt={neighborArt} onVictory={clearOpeningStage} onContinue={() => setScreen('map')} onMenu={openMenu} />}
+      {screen === 'intro' && (
+        <ComicDialogue title="Opening Story" panels={OPENING_STORY} finishLabel="Enter the Alley" skipLabel="Skip Intro"
+          onFinish={openAlley} onSkip={openAlley} />
+      )}
+      {screen === 'alley' && (
+        <ComicDialogue title="Stage 1-1 · The Alley" panels={ALLEY_DIALOGUE} finishLabel="Start Combat" skipLabel="Skip Dialogue"
+          onFinish={startOpeningFight} onSkip={startOpeningFight} />
+      )}
+      {(screen === 'combat' || screen === 'opening-combat') && (
+        <CombatArena stage={STAGES[0]} heroArt={heroArt} enemyArt={panhandlerArt} startImmediately={screen === 'opening-combat'}
+          onVictory={clearOpeningStage} onContinue={() => setScreen('map')} onMenu={openMenu} />
+      )}
       {screen === 'map' && progress && (
         <NeighborhoodMap progress={progress} onArrive={arrive} onEnter={() => setScreen('combat')} onMenu={openMenu} />
       )}
