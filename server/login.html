@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in | Unsportsmanlike Conduct</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #fff; color: #1a1a1a; font: 16px system-ui, sans-serif; }
+    main { width: min(100%, 360px); }
+    h1 { margin: 0 0 6px; line-height: 1.15; }
+    p { margin: 0 0 24px; color: #545454; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 5px; font-weight: 600; }
+    input, button { min-height: 44px; border-radius: 5px; padding: 8px 12px; font: inherit; }
+    input { width: 100%; border: 1px solid #777; }
+    button { margin-top: 4px; border: 1px solid #1a1a1a; background: #1a1a1a; color: #fff; cursor: pointer; }
+    :focus-visible { outline: 3px solid #2155bc; outline-offset: 2px; }
+    [role=alert] { color: #a02424; margin: 16px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Unsportsmanlike Conduct</h1>
+    <p>Sign in to playtest.</p>
+    <form method="post" action="/login">
+      <label>Username <input name="username" autocomplete="username" maxlength="32" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <!--login-message-->
+  </main>
+</body>
+</html>

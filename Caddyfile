@@ -1,0 +1,7 @@
+{
+	admin off
+}
+
+http://{$GAME_PLAYTEST_HOST:playtest.localhost} {
+	reverse_proxy 127.0.0.1:5173
+}

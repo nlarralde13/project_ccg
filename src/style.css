@@ -1,0 +1,380 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #f6efe1;
+  background: #181714;
+  font-synthesis: none;
+  color-scheme: dark;
+  --muted: #b4a99a;
+  --line: #494239;
+  --orange: #ff985a;
+  --lime: #cde68f;
+  --blue: #a3d9eb;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #fff3d9; outline-offset: 4px; }
+h1, h2, p { margin: 0; }
+
+.game-shell {
+  width: min(100% - 32px, 1040px);
+  margin-inline: auto;
+  padding-block: clamp(24px, 5vw, 60px) 32px;
+}
+
+.game-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-block-end: 20px;
+}
+
+.game-header h1, .arena h2 {
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-stretch: condensed;
+  text-transform: uppercase;
+}
+
+.game-header h1 { font-size: clamp(1.4rem, 5vw, 3rem); line-height: 1; }
+.game-header h1 span { color: var(--orange); }
+.game-header p, .deck-count, .arena-label, .enemy-count, .card-effect {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.game-header p, .arena-label { text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; }
+
+.board { border: 1px solid var(--line); background: #24211d; }
+.scoreboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 4vw, 50px);
+  padding: clamp(14px, 3vw, 24px);
+  background: linear-gradient(180deg, #18121bdd, #18121bb3 70%, #18121b35);
+  text-shadow: 0 1px 4px #120f13, 0 0 8px #120f13;
+}
+
+.fighter { --health-color: var(--lime); }
+.fighter--enemy { --health-color: var(--orange); }
+.fighter-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.fighter-heading h2, .hand-header h2 { font-size: 0.95rem; }
+.fighter-details { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; }
+.block-value { color: var(--blue); font-size: 0.75rem; font-weight: 700; }
+.health-value { color: var(--health-color); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.health-value span { color: var(--muted); font-size: 0.75rem; font-weight: 500; }
+.health-meter { height: 8px; margin-block: 8px; background: #403830; }
+.health-meter span {
+  display: block;
+  height: 100%;
+  background: var(--health-color);
+  transform-origin: left;
+  transition: transform var(--health-transition) ease-out;
+}
+.versus { font-weight: 800; font-style: italic; color: var(--muted); }
+
+.combat-scene {
+  background: var(--scene-art) center 62% / cover #1c1a17;
+}
+
+.arena {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(215px, 31vw, 310px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #18121bd6 0%, #18121b5c 46%, transparent 75%),
+    linear-gradient(0deg, #18121b80, #18121b18 75%);
+}
+
+.arena--drop-target::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid #ffb680;
+  box-shadow: 0 0 16px #ff985a5c, inset 0 0 30px #ff985a44;
+  pointer-events: none;
+}
+
+.arena-enemy {
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: clamp(6px, 3vw, 42px);
+  bottom: 12px;
+  height: 82%;
+  max-width: 30%;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+  filter: drop-shadow(3px 6px 4px #120f13b0);
+}
+.arena-enemy--defeated { opacity: 0.4; }
+
+.arena-content { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.arena-content--resolving { visibility: hidden; }
+.arena h2 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; }
+.arena h2, .arena-label, .enemy-count { text-shadow: 0 2px 4px #120f13, 0 0 8px #120f13; }
+.arena-label { color: var(--orange); }
+.card-discovery {
+  position: absolute;
+  display: grid;
+  grid-template-columns: clamp(48px, 12vw, 120px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2.5vw, 24px);
+  width: min(560px, 100% - 20px);
+  padding: clamp(12px, 2.5vw, 24px);
+  border: 1px solid #b58162;
+  background: #241b24f5;
+  box-shadow: 4px 4px #171318;
+}
+.card-discovery img { width: 100%; }
+.card-discovery h2 { margin-block: 4px 6px; font-size: clamp(1.15rem, 4vw, 2rem); }
+.card-discovery p:not(.arena-label) { font-size: clamp(0.75rem, 2vw, 0.95rem); line-height: 1.35; }
+.card-discovery-effect { margin-block: 6px 10px; color: var(--blue); font-weight: 700; }
+.enemy-count { color: #f0e2d2; }
+.enemy-hand { display: flex; gap: 5px; margin-top: 5px; }
+.enemy-hand span { width: 13px; height: 18px; border: 1px solid #b6724c; background: #483124; }
+
+.combat-feedback {
+  --feedback-color: var(--orange);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+}
+.combat-feedback--player { --feedback-color: var(--lime); }
+.combat-feedback--block, .combat-feedback--lid { --feedback-color: var(--blue); }
+.action-callout {
+  position: relative;
+  color: var(--feedback-color);
+  font: 700 clamp(2.6rem, 8vw, 5.5rem)/1 Impact, 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+  text-shadow: 3px 4px #171411, -1px -1px #171411;
+  animation: action-callout var(--feedback-duration) ease-out both;
+}
+.damage-callout {
+  position: relative;
+  padding: 3px 8px;
+  background: #211b15;
+  color: #fff3dc;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  animation: damage-float var(--feedback-duration) ease-out both;
+}
+.impact-pop {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(48%, 280px);
+  aspect-ratio: 2 / 1;
+  background: var(--feedback-color);
+  clip-path: polygon(0 45%, 25% 35%, 17% 6%, 39% 28%, 54% 0, 62% 28%, 90% 10%, 82% 39%, 100% 50%, 78% 63%, 92% 87%, 62% 76%, 45% 100%, 38% 72%, 10% 89%, 23% 58%);
+  animation: impact-pop var(--feedback-duration) ease-out both;
+}
+@keyframes impact-pop {
+  0% { opacity: 0.7; transform: scale(0.45); }
+  24% { opacity: 0.45; transform: scale(1.15); }
+  68%, 100% { opacity: 0; transform: scale(1.35); }
+}
+@keyframes action-callout {
+  0% { transform: scale(0.8) rotate(-5deg); }
+  20% { transform: scale(1.12) rotate(-3deg); }
+  43%, 72% { transform: scale(1) rotate(-3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-3deg); opacity: 0; }
+}
+@keyframes damage-float {
+  0%, 62% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-18px); }
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  font-weight: 800;
+}
+.action--primary { background: var(--orange); color: #21160e; box-shadow: 4px 4px 0 #8b4f30; }
+.action--primary:hover { background: #ffb17f; }
+.action--secondary { border-color: #736657; background: #332d25; color: inherit; white-space: nowrap; }
+.action--secondary:hover:not(:disabled) { border-color: var(--orange); }
+.action--secondary:disabled { opacity: 0.48; }
+
+.hand-area {
+  --pile-column: clamp(58px, 9vw, 116px);
+  display: grid;
+  grid-template-columns: var(--pile-column) minmax(0, 1fr) var(--pile-column);
+  grid-template-areas: 'header header header' 'pile hand .' 'controls controls controls';
+  gap: 8px;
+  padding: clamp(9px, 1.8vw, 16px) clamp(12px, 3vw, 24px);
+  border-top: 1px solid #6e5747;
+  background: #24211d;
+}
+.hand-header, .turn-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 1px 3px #110d11, 0 0 7px #110d11;
+}
+.hand-header { grid-area: header; }
+.hand-header h2 span { margin-inline-start: 5px; color: #e0d1c0; font-size: 0.8rem; font-weight: 500; }
+.stamina { color: var(--lime); font-size: 0.85rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stamina strong { margin-inline-start: 3px; }
+.draw-pile {
+  grid-area: pile;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  justify-self: start;
+  align-self: center;
+  margin-inline-start: 4px;
+  color: #f0e2d2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 2px 4px #120f13;
+}
+.draw-pile-stack {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 6vw, 62px);
+  aspect-ratio: 5 / 7;
+  border: 1px solid #d69e70;
+  border-radius: 6px;
+  background: repeating-linear-gradient(45deg, #483037 0 3px, #583b40 3px 6px);
+  box-shadow: inset 0 0 0 3px #291e26, 2px 3px 0 #291e26, 3px 4px 0 #b58162,
+    5px 6px 0 #291e26, 6px 7px 0 #835d50, 5px 8px 12px #140e15;
+}
+.draw-pile-count {
+  display: grid;
+  place-items: center;
+  min-width: 1.65em;
+  aspect-ratio: 1;
+  border: 1px solid #b58162;
+  border-radius: 5px;
+  background: #2a1f25;
+  color: #ffe8c7;
+  font-size: clamp(1rem, 2.7vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+}
+.hand {
+  --card-width: clamp(44px, 12vw, 116px);
+  --card-height: max(88px, calc(var(--card-width) * 1.32));
+  grid-area: hand;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(2px, 0.7vw, 8px);
+  min-height: calc(var(--card-height) + 28px);
+  padding-block: 4px 24px;
+}
+.card {
+  --card-accent: var(--orange);
+  display: grid;
+  position: relative;
+  grid-template-rows: 1fr auto auto;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  padding: clamp(4px, 0.8vw, 8px) clamp(2px, 0.65vw, 7px) clamp(5px, 0.8vw, 9px);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 64%, #473a34);
+  border-radius: clamp(5px, 0.9vw, 10px);
+  background: linear-gradient(155deg, #493223, #2b251e 72%);
+  color: inherit;
+  box-shadow: 0 4px 8px #120e0bc2, inset 0 0 0 2px #1b1512a8;
+  touch-action: none;
+  user-select: none;
+}
+.hand .card {
+  flex: 0 0 var(--card-width);
+  height: var(--card-height);
+  transform: translateY(var(--card-offset)) rotate(var(--card-angle));
+  transform-origin: center 80%;
+}
+.card--block, .card--lid { --card-accent: var(--blue); background: linear-gradient(155deg, #2b434a, #222829 72%); }
+.hand .card:is(:hover, :focus-visible):not(:disabled) { z-index: 1; border-color: var(--card-accent); }
+.card:disabled { opacity: 0.54; }
+.card--drag-source { opacity: 0.22; }
+.card--ghost {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  border-color: var(--card-accent);
+  box-shadow: 0 8px 18px #0008;
+}
+.card-cost {
+  position: absolute;
+  z-index: 1;
+  top: clamp(2px, 0.65vw, 7px);
+  left: clamp(2px, 0.65vw, 7px);
+  padding: 1px 4px;
+  border: 1px solid #cde68f95;
+  border-radius: 5px;
+  background: #24251c;
+  color: var(--lime);
+  font-size: clamp(0.62rem, 1.5vw, 0.75rem);
+  font-weight: 800;
+}
+.card-illustration {
+  display: grid;
+  position: relative;
+  place-items: center;
+  align-self: stretch;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 38%, #372e28);
+  border-radius: 4px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--card-accent) 20%, #211919), #1f1a1a);
+}
+.card-illustration img {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.card strong { font-size: clamp(0.62rem, 1.8vw, 1rem); line-height: 1.1; text-align: center; }
+.card-effect { font-size: clamp(0.59rem, 1.5vw, 0.75rem); line-height: 1.1; white-space: nowrap; }
+.turn-controls { grid-area: controls; }
+.turn-controls p { color: #e0d1c0; font-size: 0.875rem; }
+
+@media (max-width: 580px) {
+  .hand-area {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'header header' 'hand hand' 'pile controls';
+    column-gap: 14px;
+  }
+  .hand {
+    --card-width: clamp(44px, 15vw, 80px);
+    --card-height: max(88px, calc(var(--card-width) * 1.4));
+  }
+  .draw-pile { gap: 7px; }
+  .draw-pile-stack { width: 30px; }
+  .draw-pile-count { font-size: 0.85rem; }
+}
+
+@media (max-width: 440px) {
+  .game-shell { width: calc(100% - 20px); }
+  .arena-enemy { inset-inline-end: 6px; bottom: 7px; height: 60%; }
+  .turn-controls p { font-size: 0.75rem; }
+  .action--secondary { padding-inline: 10px; gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-callout, .damage-callout, .impact-pop { animation: none; }
+  .impact-pop { opacity: 0.25; }
+  .health-meter span { transition: none; }
+}
