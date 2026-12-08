@@ -13,6 +13,7 @@ try {
 }
 
 const playtestHost = process.env.GAME_PLAYTEST_HOST || 'playtest.localhost'
+const publicHost = process.env.GAME_PUBLIC_HOST?.trim() || ''
 const port = Number(process.env.PORT || 5173)
 const localHosts = Object.values(networkInterfaces()).flat()
   .filter(({ family, address }) => family === 'IPv4' && isPrivate(address))
@@ -50,6 +51,7 @@ function isPrivate(ip) {
 function connection(request) {
   const { host } = request.headers
   const peer = request.socket.remoteAddress ?? ''
+  if (publicHost && host === publicHost) return { origin: `http://${host}`, ip: peer }
   if (host === playtestHost && peer === '127.0.0.1' && request.headers['x-forwarded-proto'] === 'http') {
     const forwarded = request.headers['x-forwarded-for']?.trim() ?? ''
     if (isIP(forwarded) === 4 && isPrivate(forwarded)) return { origin: `http://${host}`, ip: forwarded }
